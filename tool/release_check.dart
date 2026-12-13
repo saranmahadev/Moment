@@ -15,6 +15,33 @@ import 'package:archive/archive.dart';
 
 import 'check_manifest.dart';
 
+/// The permanent Google Play app ID. Play never lets it change after the
+/// first upload, so a build under any other ID is refused.
+const playApplicationId = 'in.saranmahadev.moment';
+
+/// The lowest Android API level Google Play accepts for new apps and
+/// updates (Android 16, required since 31 Aug 2026).
+const minimumTargetSdk = 36;
+
+/// What Google Play would refuse in the merged release manifest: another
+/// app ID, or a target below [minimumTargetSdk].
+List<String> playProblems(String manifestXml) {
+  final package = RegExp(r'\bpackage="([^"]+)"').firstMatch(manifestXml);
+  final target = RegExp(
+    r'android:targetSdkVersion="(\d+)"',
+  ).firstMatch(manifestXml);
+  final targetSdk = target == null ? null : int.parse(target.group(1)!);
+  return [
+    if (package?.group(1) != playApplicationId)
+      'app ID is ${package?.group(1) ?? 'missing'}, not $playApplicationId '
+          '(the permanent Play ID)',
+    if (targetSdk == null)
+      'targetSdkVersion is missing: Play needs API $minimumTargetSdk or newer'
+    else if (targetSdk < minimumTargetSdk)
+      'targetSdkVersion is $targetSdk: Play needs $minimumTargetSdk or newer',
+  ];
+}
+
 /// Every permission the release build asks for, and why. A new one is a
 /// decision, not an accident: add it here, with its reason, on purpose.
 const expectedPermissions = <String>{
@@ -37,7 +64,7 @@ const expectedPermissions = <String>{
   'android.permission.ACCESS_NETWORK_STATE',
   'android.permission.WAKE_LOCK',
   // Android's own guard for receivers registered at run time.
-  'app.moment.moment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
+  '$playApplicationId.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
 };
 
 /// What is wrong with the permissions [found] in the release manifest.
@@ -222,6 +249,7 @@ Future<void> main(List<String> args) async {
       ),
     )
     ..addAll(permissionProblems(listPermissions(manifest)))
+    ..addAll(playProblems(manifest))
     ..addAll(
       backupProblems(
         manifestXml: manifest,

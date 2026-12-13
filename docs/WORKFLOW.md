@@ -46,6 +46,8 @@ Before a chunk merges into `main`:
 
 Android only installs an update over an app signed with the same key. Until a release key is configured, the Release workflow signs with a throwaway debug key that is different on every run, so a new release will not install over the old one (back up in the app, uninstall, install, restore).
 
+Gradle does the signing (`android/app/build.gradle.kts`): when `MOMENT_KEYSTORE_PATH` points at the key, with the passwords and alias in `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`, every release build (the APKs and the Play bundle) is signed with it; without it, release builds fall back to the debug key. The Release workflow unpacks the key from the secrets below and sets these for the build.
+
 To fix that once, run `bash tool/make_release_key.sh` on your own computer. It makes the key (outside the repository), prints the four secret values, and prints `gh secret set` commands if you use the GitHub CLI. The key itself never goes in git; keep a copy of `moment-release.jks` and its password somewhere safe, because losing either means no more in-place updates. The commands it wraps, if you prefer to do it by hand:
 
 ```
@@ -60,6 +62,12 @@ base64 -w0 moment-release.jks   # macOS: base64 -i moment-release.jks
 | `ANDROID_KEYSTORE_PASSWORD` | the keystore password you chose |
 | `ANDROID_KEY_ALIAS` | `moment` |
 | `ANDROID_KEY_PASSWORD` | the key password (leave unset if it is the same as the keystore's) |
+
+### Google Play
+
+The app ID is `in.saranmahadev.moment` (the Kotlin namespace stays `app.moment.moment`). Play never lets an app ID change after the first upload, and `tool/release_check.dart` fails a release that is not built with this ID or that targets an Android version older than API 36, which Play requires of new apps and updates.
+
+With the release key configured, every Release run also builds the Android App Bundle that Play takes and keeps it as a workflow artifact named `moment-X.Y.Z-play-bundle` (90 days), not attached to the GitHub Release. Download it from the run's summary page and upload it in Play Console. With Google Play App Signing, the release key above is the **upload key**: Google signs what reaches phones with its own key, so a copy installed from GitHub and one from Play cannot update each other.
 
 An update also needs a higher build number than the installed app: the number after the `+` in `pubspec.yaml` (`0.4.4+7`) goes up by one at every release, or Android refuses the install. The first release signed with the key still needs one uninstall (back up in the app first), because the phone has the old throwaway-key app; every release after that installs over the last.
 
