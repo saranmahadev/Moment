@@ -154,6 +154,48 @@ void main() {
     });
   });
 
+  group('what Google Play requires of the release manifest', () {
+    String manifest({String package = 'in.saranmahadev.moment', int? target}) =>
+        '<manifest xmlns:android="http://schemas.android.com/apk/res/android" '
+        'package="$package">'
+        '${target == null ? '' : '<uses-sdk android:minSdkVersion="26" '
+                  'android:targetSdkVersion="$target"/>'}'
+        '</manifest>';
+
+    test('the Play app ID and Android 16 pass', () {
+      expect(playProblems(manifest(target: 36)), isEmpty);
+    });
+
+    test('a newer Android passes too', () {
+      expect(playProblems(manifest(target: 37)), isEmpty);
+    });
+
+    test('another app ID fails: Play can never change it after upload', () {
+      expect(playProblems(manifest(package: 'app.moment.moment', target: 36)), [
+        contains('in.saranmahadev.moment'),
+      ]);
+    });
+
+    test('a target below Android 16 fails, with both numbers', () {
+      expect(playProblems(manifest(target: 35)), [
+        allOf(contains('35'), contains('36')),
+      ]);
+    });
+
+    test('no target at all fails', () {
+      expect(playProblems(manifest()), [contains('targetSdkVersion')]);
+    });
+
+    test('the receiver guard permission carries the Play app ID', () {
+      expect(
+        expectedPermissions,
+        contains(
+          'in.saranmahadev.moment.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION',
+        ),
+      );
+    });
+  });
+
   group('the version agrees everywhere', () {
     const pubspec = 'name: moment\nversion: 1.0.0-rc.1+10\n';
     const appInfo = "const appVersion = '1.0.0-rc.1';\n";
