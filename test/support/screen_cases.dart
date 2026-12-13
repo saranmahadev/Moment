@@ -281,7 +281,11 @@ final screenCases = <ScreenCase>[
   ),
   ScreenCase(
     '12_emoji_section',
-    (f) async => SectionScreen(type: LogType.emoji, repository: f.repo),
+    (f) async => SectionScreen(
+      type: LogType.emoji,
+      repository: f.repo,
+      now: () => f.now,
+    ),
   ),
   ScreenCase(
     '13_photo_section',
