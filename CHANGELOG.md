@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **About → Privacy policy** opens the policy in your browser. Moment itself still opens no connection for it.
+- The site moves to moment.saranmahadev.in, and the Google Play images (feature graphic, icon and larger screenshots) are in `docs/store/`.
 - **Ready for Google Play.** Moment's app ID is now `in.saranmahadev.moment`, it targets Android 16 (API 36), and with a release key configured the Release workflow signs every build with it and also produces the app bundle that Google Play takes. Because the app ID changed, a phone with an earlier Moment sees this as a different app: back up in the app, install the new one, restore, then uninstall the old one.
 - **Fixed: moving a place to where you are could look like it did nothing.** Finding the phone's position can take up to 30 seconds and can fail indoors; Move pin → Use current position now says "Finding where you are…" while it waits, and if no position comes, says so and leaves the coordinates field ready. New Location no longer stays on "Finding where you are…" forever when no position comes: it offers Try again and Enter coordinates.
 - **About → Open-source licences** lists every package Moment is built with, the typefaces (with the full SIL Open Font License text, now bundled as their licence asks), the Natural Earth map data and OpenStreetMap.
