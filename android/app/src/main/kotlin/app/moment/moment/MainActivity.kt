@@ -1,8 +1,10 @@
 package app.moment.moment
 
 import android.appwidget.AppWidgetManager
+import android.content.ActivityNotFoundException
 import android.content.ComponentName
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.view.WindowManager
@@ -57,6 +59,23 @@ class MainActivity : FlutterFragmentActivity() {
                     result.notImplemented()
                 }
             }
+
+        // About → Privacy policy: opened by the browser, not by Moment.
+        MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "app.moment/links")
+            .setMethodCallHandler { call, result ->
+                if (call.method == "openPrivacyPolicy") {
+                    result.success(openPrivacyPolicy())
+                } else {
+                    result.notImplemented()
+                }
+            }
+    }
+
+    private fun openPrivacyPolicy(): Boolean = try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY)))
+        true
+    } catch (_: ActivityNotFoundException) {
+        false
     }
 
     private fun previewPrefs() = getSharedPreferences("moment_screen_privacy", MODE_PRIVATE)
@@ -77,6 +96,7 @@ class MainActivity : FlutterFragmentActivity() {
 
     private companion object {
         const val KEY_PREVIEW_HIDDEN = "preview_hidden"
+        const val PRIVACY_POLICY = "https://moment.saranmahadev.in/privacy.html"
     }
 
     override fun onNewIntent(intent: Intent) {

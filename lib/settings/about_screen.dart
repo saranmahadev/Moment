@@ -5,6 +5,7 @@ import '../design/glass_surface.dart';
 import '../design/orb_field.dart';
 import '../design/round_glass_button.dart';
 import '../design/tokens.dart';
+import 'privacy_policy.dart';
 
 const _points = [
   (
@@ -62,6 +63,17 @@ class AboutScreen extends StatelessWidget {
     applicationLegalese:
         'Free software under the GNU General Public License v3.0.',
   );
+
+  /// Opens the policy in the browser, or says where to read it.
+  static Future<void> _openPolicy(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    if (await openPrivacyPolicy()) return;
+    messenger
+      ..clearSnackBars()
+      ..showSnackBar(
+        const SnackBar(content: Text('Read it at $privacyPolicyAddress')),
+      );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,38 +185,13 @@ class AboutScreen extends StatelessWidget {
                           ),
                         ),
                         const SizedBox(height: 12),
-                        Semantics(
-                          container: true,
-                          button: true,
+                        _LinkRow(
                           label: 'Open-source licences',
                           onTap: () => _showLicences(context),
-                          excludeSemantics: true,
-                          child: GestureDetector(
-                            behavior: HitTestBehavior.opaque,
-                            onTap: () => _showLicences(context),
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(minHeight: 44),
-                              child: Row(
-                                children: [
-                                  Expanded(
-                                    child: Text(
-                                      'Open-source licences',
-                                      style: TextStyle(
-                                        fontSize: 15,
-                                        fontWeight: FontWeight.w600,
-                                        color: tokens.ink,
-                                      ),
-                                    ),
-                                  ),
-                                  Icon(
-                                    Icons.chevron_right,
-                                    size: 18,
-                                    color: tokens.secondary,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
+                        ),
+                        _LinkRow(
+                          label: 'Privacy policy',
+                          onTap: () => _openPolicy(context),
                         ),
                       ],
                     ),
@@ -221,6 +208,49 @@ class AboutScreen extends StatelessWidget {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// One tappable line of the last card.
+class _LinkRow extends StatelessWidget {
+  const _LinkRow({required this.label, required this.onTap});
+
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final tokens =
+        Theme.of(context).extension<MomentTokens>() ?? MomentTokens.standard;
+    return Semantics(
+      container: true,
+      button: true,
+      label: label,
+      onTap: onTap,
+      excludeSemantics: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 44),
+          child: Row(
+            children: [
+              Expanded(
+                child: Text(
+                  label,
+                  style: TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w600,
+                    color: tokens.ink,
+                  ),
+                ),
+              ),
+              Icon(Icons.chevron_right, size: 18, color: tokens.secondary),
+            ],
+          ),
+        ),
       ),
     );
   }
