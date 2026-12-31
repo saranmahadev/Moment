@@ -26,6 +26,8 @@ void main() {
     for (final match in RegExp(
       r'''<link[^>]+href\s*=\s*"([^"]+)"''',
     ).allMatches(html)) {
+      // The page's own address, for search engines: named, never fetched.
+      if (match.group(0)!.contains('rel="canonical"')) continue;
       yield match.group(1)!;
     }
     for (final match in RegExp(
@@ -78,6 +80,14 @@ void main() {
 
     expect(workflow, contains('actions/deploy-pages'));
     expect(workflow, contains('path: site'));
+  });
+
+  test('it is published at moment.saranmahadev.in', () {
+    expect(
+      File('site/CNAME').readAsStringSync().trim(),
+      'moment.saranmahadev.in',
+    );
+    expect(html, contains('href="https://moment.saranmahadev.in/"'));
   });
 
   group('the film', () {
