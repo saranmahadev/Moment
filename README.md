@@ -13,13 +13,13 @@ Six kinds of log, encrypted on your phone. No account, no cloud.
 [![Latest release](https://img.shields.io/github/v/release/saranmahadev/Moment?label=release)](https://github.com/saranmahadev/Moment/releases/latest)
 [![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
 
-[**Website**](https://saranmahadev.github.io/Moment/) · [**Download**](https://github.com/saranmahadev/Moment/releases) · [**Changelog**](CHANGELOG.md) · [**Contributing**](CONTRIBUTING.md) · [**Privacy**](https://saranmahadev.github.io/Moment/privacy.html)
+[**Website**](https://moment.saranmahadev.in/) · [**Download**](https://github.com/saranmahadev/Moment/releases) · [**Changelog**](CHANGELOG.md) · [**Contributing**](CONTRIBUTING.md) · [**Privacy**](https://moment.saranmahadev.in/privacy.html)
 
-<a href="https://saranmahadev.github.io/Moment/#film">
+<a href="https://moment.saranmahadev.in/#film">
   <img src="site/media/moment-preview.gif" alt="The opening of a short film introducing Moment: the logo, then the six kinds of log" width="640">
 </a>
 
-<a href="https://saranmahadev.github.io/Moment/#film"><sub>Watch the one-minute film, with narration and captions</sub>
+<a href="https://moment.saranmahadev.in/#film"><sub>Watch the one-minute film, with narration and captions</sub>
 </a>
 
 </div>
@@ -58,7 +58,7 @@ Everything stays on the device, in an encrypted database. There is nothing to si
   </tr>
 </table>
 
-More on the [website](https://saranmahadev.github.io/Moment/#screens). These are renders from the test suite, with placeholder frames where photos and video would be.
+More on the [website](https://moment.saranmahadev.in/#screens). These are renders from the test suite, with placeholder frames where photos and video would be.
 
 ## Features
 
@@ -93,7 +93,7 @@ This is checked, not just claimed:
 - The **Live check** workflow asks the real place-name service two questions, to confirm the one request the app can send still works.
 - `tool/release_check.dart` runs on every release build: permissions exactly as listed, Android backup off, the encrypted SQLite inside each APK, the signing key, the version and the sizes.
 
-The [privacy policy](https://saranmahadev.github.io/Moment/privacy.html) says the same in plain words.
+The [privacy policy](https://moment.saranmahadev.in/privacy.html) says the same in plain words.
 
 Found a security or privacy problem? Please see [SECURITY.md](SECURITY.md).
 

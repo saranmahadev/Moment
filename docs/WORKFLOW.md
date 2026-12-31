@@ -71,6 +71,15 @@ With the release key configured, every Release run also builds the Android App B
 
 An update also needs a higher build number than the installed app: the number after the `+` in `pubspec.yaml` (`0.4.4+7`) goes up by one at every release, or Android refuses the install. The first release signed with the key still needs one uninstall (back up in the app first), because the phone has the old throwaway-key app; every release after that installs over the last.
 
+## The site
+
+`site/` is published by the **Site** workflow when `main` changes. The app's About screen and the store listing link to `https://moment.saranmahadev.in/privacy.html`, so the address has to work before a release. Once, in this order:
+
+1. DNS for `saranmahadev.in`: a `CNAME` record, `moment` to `saranmahadev.github.io`.
+2. Repository Settings → Pages: Source "GitHub Actions", Custom domain `moment.saranmahadev.in`, and Enforce HTTPS once the certificate is ready.
+
+With GitHub Actions as the source, GitHub reads the domain from Settings; `site/CNAME` only records it.
+
 ## Never in git
 
 Signing keys, `key.properties`, user data, generated `*.g.dart` files.
