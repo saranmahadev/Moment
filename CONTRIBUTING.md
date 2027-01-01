@@ -72,4 +72,4 @@ flutter test --update-goldens test/gate/all_screens_test.dart --plain-name golde
 
 ## Licence
 
-Moment is licensed under the GNU General Public License v3.0. By contributing, you agree that your contribution is licensed under the same terms.
+Moment is licensed under the MIT License. By contributing, you agree that your contribution is licensed under the same terms.

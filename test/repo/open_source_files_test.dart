@@ -45,9 +45,9 @@ void main() {
     }
   });
 
-  test('the licence is the GPL, version 3', () {
-    expect(read('LICENSE'), contains('GNU GENERAL PUBLIC LICENSE'));
-    expect(read('LICENSE'), contains('Version 3, 29 June 2007'));
+  test('the licence is MIT', () {
+    expect(read('LICENSE'), startsWith('MIT License'));
+    expect(read('LICENSE'), contains('Saran Mahadev'));
   });
 
   test(

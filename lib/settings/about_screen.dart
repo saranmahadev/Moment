@@ -60,8 +60,7 @@ class AboutScreen extends StatelessWidget {
     context: context,
     applicationName: 'Moment',
     applicationVersion: appVersion,
-    applicationLegalese:
-        'Free software under the GNU General Public License v3.0.',
+    applicationLegalese: 'Free software under the MIT License.',
   );
 
   /// Opens the policy in the browser, or says where to read it.
@@ -173,8 +172,8 @@ class AboutScreen extends StatelessWidget {
                         ),
                         const SizedBox(height: 6),
                         Text(
-                          'Moment is free software under the GNU General '
-                          'Public License (GPL-3.0): you can read, change '
+                          'Moment is free software under the MIT '
+                          'License: you can read, change '
                           'and share it. The source, the changelog and the '
                           'way to report a problem are at '
                           'github.com/saranmahadev/Moment.',

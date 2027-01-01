@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Moment is now under the MIT License (earlier releases stay GPL-3.0), and the site is hosted on Firebase.
 - **About → Privacy policy** opens the policy in your browser. Moment itself still opens no connection for it.
 - The site moves to moment.saranmahadev.in, and the Google Play images (feature graphic, icon and larger screenshots) are in `docs/store/`.
 - **Ready for Google Play.** Moment's app ID is now `in.saranmahadev.moment`, it targets Android 16 (API 36), and with a release key configured the Release workflow signs every build with it and also produces the app bundle that Google Play takes. Because the app ID changed, a phone with an earlier Moment sees this as a different app: back up in the app, install the new one, restore, then uninstall the old one.

@@ -85,7 +85,7 @@ void main() {
   ) async {
     await pump(tester);
     await tester.scrollUntilVisible(find.text('Open-source licences'), 200);
-    expect(find.textContaining('GPL-3.0'), findsWidgets);
+    expect(find.textContaining('MIT'), findsWidgets);
     expect(
       find.textContaining('github.com/saranmahadev/Moment'),
       findsOneWidget,

@@ -11,7 +11,7 @@ Six kinds of log, encrypted on your phone. No account, no cloud.
 
 [![CI](https://github.com/saranmahadev/Moment/actions/workflows/ci.yml/badge.svg)](https://github.com/saranmahadev/Moment/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/saranmahadev/Moment?label=release)](https://github.com/saranmahadev/Moment/releases/latest)
-[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENSE)
+[![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 [**Website**](https://moment.saranmahadev.in/) · [**Download**](https://github.com/saranmahadev/Moment/releases) · [**Changelog**](CHANGELOG.md) · [**Contributing**](CONTRIBUTING.md) · [**Privacy**](https://moment.saranmahadev.in/privacy.html)
 
@@ -162,7 +162,7 @@ flutter test --run-skipped --tags preview test/gate/previews_test.dart
 | `lib/backup/`, `lib/export/` | Encrypted backup, restore and export |
 | `test/` | Tests, mirroring `lib/`; `test/gate/` holds the every-screen checks |
 | `design/` | Mockups, the logo and the film, with the scripts that build them |
-| `site/` | The project website, published to GitHub Pages |
+| `site/` | The project website, published to Firebase Hosting |
 | `lib/diagnostics/` | The on-phone error log |
 | `integration_test/`, `test_driver/` | Frame-time measurements on an emulator |
 | `tool/` | The manifest and release checks, fixture and map builders |
@@ -217,4 +217,4 @@ The app lists every package and its licence in About → Open-source licences.
 
 ## Licence
 
-Moment is free software, licensed under the [GNU General Public License v3.0](LICENSE). You can use it, study it, change it and share it; versions you distribute must stay under the same licence. The typefaces keep their own licence (SIL OFL 1.1).
+Moment is free software, licensed under the [MIT License](LICENSE). You can use it, study it, change it and share it, as long as the copyright notice stays with it. The typefaces keep their own licence (SIL OFL 1.1).

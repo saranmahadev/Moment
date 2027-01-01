@@ -41,7 +41,7 @@ Private by how it is built:
 
 Also: light and dark themes, Reduce Transparency, an evening reminder that never quotes your journal, export to Markdown and JSON, and Trash that keeps deleted logs for 30 days.
 
-Moment is free and open source (GPL-3.0).
+Moment is free and open source (MIT).
 
 ## Category and rating
 
