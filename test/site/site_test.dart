@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 
-/// The project's site (site/, published to GitHub Pages) keeps the app's
+/// The project's site (site/, published to Firebase Hosting) keeps the app's
 /// own promise: it loads nothing from anyone else's server. Fonts, images
 /// and the film are all in the repository; the only outside addresses are
 /// links a person chooses to follow.
@@ -67,7 +67,7 @@ void main() {
   test('it links to the source, the releases and the licence', () {
     expect(html, contains('https://github.com/saranmahadev/Moment'));
     expect(html, contains('/releases/latest'));
-    expect(html, contains('GPL-3.0'));
+    expect(html, contains('>MIT</a>'));
   });
 
   test('it is honest about the one thing that uses the internet', () {
@@ -75,19 +75,22 @@ void main() {
     expect(html, isNot(contains('no internet permission')));
   });
 
-  test('a workflow publishes the site to GitHub Pages', () {
-    final workflow = File('.github/workflows/pages.yml').readAsStringSync();
+  test('a workflow publishes the site to Firebase Hosting', () {
+    final workflow = File('.github/workflows/site.yml').readAsStringSync();
 
-    expect(workflow, contains('actions/deploy-pages'));
-    expect(workflow, contains('path: site'));
+    expect(workflow, contains('action-hosting-deploy'));
+    expect(
+      File('firebase.json').readAsStringSync(),
+      contains('"public": "site"'),
+    );
   });
 
   test('it is published at moment.saranmahadev.in', () {
-    expect(
-      File('site/CNAME').readAsStringSync().trim(),
-      'moment.saranmahadev.in',
-    );
     expect(html, contains('href="https://moment.saranmahadev.in/"'));
+    expect(
+      File('firebase.json').readAsStringSync(),
+      contains('"site": "moment-saranmahadev"'),
+    );
   });
 
   group('the film', () {

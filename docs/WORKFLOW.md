@@ -73,12 +73,12 @@ An update also needs a higher build number than the installed app: the number af
 
 ## The site
 
-`site/` is published by the **Site** workflow when `main` changes. The app's About screen and the store listing link to `https://moment.saranmahadev.in/privacy.html`, so the address has to work before a release. Once, in this order:
+The app's About screen and the store listing link to `https://moment.saranmahadev.in/privacy.html`, so the address has to work before a release. Once, in this order:
 
-1. DNS for `saranmahadev.in`: a `CNAME` record, `moment` to `saranmahadev.github.io`.
-2. Repository Settings → Pages: Source "GitHub Actions", Custom domain `moment.saranmahadev.in`, and Enforce HTTPS once the certificate is ready.
-
-With GitHub Actions as the source, GitHub reads the domain from Settings; `site/CNAME` only records it.
+1. In your Firebase project, Hosting, add a site named `moment-saranmahadev`. If the name is taken, pick another and put it in `firebase.json`.
+2. On that site, add the custom domain `moment.saranmahadev.in` and create the DNS records Firebase shows.
+3. In this repository's Settings, Secrets and variables, Actions: add the variable `FIREBASE_PROJECT_ID` and the secret `FIREBASE_SERVICE_ACCOUNT` (a service account JSON key with the Firebase Hosting Admin role).
+4. Merge to `main`. The **Site** workflow deploys on every change to `site/`.
 
 ## Never in git
 

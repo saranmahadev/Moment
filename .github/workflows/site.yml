@@ -1,0 +1,23 @@
+name: Site
+# Publishes site/ to Firebase Hosting (firebase.json). Plain files, no build.
+# Set-up once: see docs/WORKFLOW.md.
+on:
+  push:
+    branches: [main]
+    paths: [site/**, firebase.json, .github/workflows/site.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: site
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
+          projectId: ${{ vars.FIREBASE_PROJECT_ID }}
+          channelId: live
