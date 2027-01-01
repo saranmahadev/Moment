@@ -32,4 +32,10 @@ void main() {
     expect(read('site/index.html'), contains('href="changelog.html"'));
     expect(read('.github/workflows/site.yml'), contains('site_changelog.py'));
   });
+
+  test('the site links to its Terms of Service', () {
+    expect(read('site/index.html'), contains('href="terms.html"'));
+    expect(read('site/privacy.html'), contains('href="terms.html"'));
+    expect(read('site/terms.html'), contains('<h1>Terms of Service</h1>'));
+  });
 }
