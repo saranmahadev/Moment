@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://moment.saranmahadev.in/changelog.html">
+<title>Moment changelog</title>
+<meta name="description" content="What changed in each version of Moment.">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<style>
+  /* Served from this site only, like the rest of it. */
+  @font-face { font-family: "Inter"; font-weight: 400; font-display: swap; src: url("fonts/inter-400.woff2") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 600; font-display: swap; src: url("fonts/inter-600.woff2") format("woff2"); }
+  @font-face { font-family: "Newsreader"; font-weight: 500; font-display: swap; src: url("fonts/newsreader-500.woff2") format("woff2"); }
+  :root {
+    color-scheme: light dark;
+    --ground: #edf0f7; --surface: rgba(255, 255, 255, 0.62); --edge: rgba(255, 255, 255, 0.85);
+    --ink: #1b1f2a; --secondary: #3a4152; --shadow: rgba(40, 50, 100, 0.12);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0f1218; --surface: rgba(255, 255, 255, 0.07); --edge: rgba(255, 255, 255, 0.13);
+      --ink: #f1f3f8; --secondary: #b7bece; --shadow: rgba(0, 0, 0, 0.4);
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--ground); color: var(--ink);
+    font: 17px/1.6 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 20px 80px; }
+  h1, h2 { font-family: "Newsreader", "Iowan Old Style", Georgia, serif; font-weight: 500; letter-spacing: -0.01em; }
+  h1 { font-size: 44px; line-height: 1.1; margin: 0 0 8px; }
+  h2 { font-size: 26px; margin: 36px 0 8px; }
+  p, li { color: var(--secondary); }
+  .card {
+    background: var(--surface); border: 1px solid var(--edge); border-radius: 22px;
+    box-shadow: 0 8px 32px var(--shadow); padding: 18px 22px; margin: 18px 0;
+  }
+  .card p { margin: 0; color: var(--ink); }
+  a { color: inherit; }
+  .fine { font-size: 14px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<main>
+  <p><a href="index.html">← Moment</a></p>
+  <h1>Changelog</h1>
+  <h2>1.0.0</h2>
+  <p>The first release of Moment.</p>
+  <ul>
+    <li>Six kinds of log, kept apart: text, emoji, photo, video, audio and location.</li>
+    <li>A calendar, search as you type, streaks and a home screen widget.</li>
+    <li>Everything is encrypted on your phone, with an optional PIN, fingerprint or face lock.</li>
+    <li>Encrypted backups, and export to Markdown, JSON and the original files.</li>
+    <li>No account, no ads, no analytics. Place name lookup is the one thing that uses the internet, and it is off until you turn it on.</li>
+  </ul>
+</main>
+</body>
+</html>

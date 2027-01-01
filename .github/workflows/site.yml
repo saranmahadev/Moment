@@ -4,7 +4,7 @@ name: Site
 on:
   push:
     branches: [main]
-    paths: [site/**, firebase.json, .github/workflows/site.yml]
+    paths: [site/**, CHANGELOG.md, tool/site_changelog.py, firebase.json, .github/workflows/site.yml]
   workflow_dispatch:
 permissions:
   contents: read
@@ -16,6 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: python3 tool/site_changelog.py
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
