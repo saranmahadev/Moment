@@ -39,7 +39,7 @@ Moment is a life journal for your phone. It keeps what you write, feel, see, hea
 
 Everything stays on the device, in an encrypted database. There is nothing to sign up for.
 
-> **Status:** version 1.0.0-rc.1, the release candidate for 1.0. Every screen exists and the app is usable day to day; 1.0.0 follows once the candidate has been tried on real phones. See [Status and roadmap](#status-and-roadmap).
+> **Status:** version 1.0.0. [Download the APK](https://github.com/saranmahadev/Moment/releases/latest/download/moment.apk) or see the [changelog](CHANGELOG.md).
 
 ## Screens
 

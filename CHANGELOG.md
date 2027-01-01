@@ -1,6 +1,20 @@
 # Changelog
 
-## Unreleased
+## 1.0.0
+
+The first release of Moment.
+
+- Six kinds of log, kept apart: text, emoji, photo, video, audio and location.
+- A calendar, search as you type, streaks and a home screen widget.
+- Everything is encrypted on your phone, with an optional PIN, fingerprint or face lock.
+- Encrypted backups, and export to Markdown, JSON and the original files.
+- No account, no ads, no analytics. Place name lookup is the one thing that uses the internet, and it is off until you turn it on.
+
+## Before 1.0.0
+
+Development history, kept for reference.
+
+### Toward 1.0.0
 
 - Moment is now under the MIT License (earlier releases stay GPL-3.0), and the site is hosted on Firebase.
 - **About → Privacy policy** opens the policy in your browser. Moment itself still opens no connection for it.
@@ -11,7 +25,7 @@
 - The project has the files an open-source project should: a code of conduct, a support guide, issue forms for bugs and ideas (which ask for nothing from your journal), a pull request template, code owners, and Dependabot for the CI actions. `docs/ARCHITECTURE.md` maps the code for contributors.
 - The site has an Open source section (how the promise is tested, how releases can be checked, how to help, credits) and a footer with every project link.
 
-## 1.0.0-rc.1 — Release candidate for 1.0
+### 1.0.0-rc.1 — Release candidate for 1.0
 
 Phase 5: no new kinds of log, but everything made sturdier, faster and
 closer to the mockups, ready for 1.0 once it has been tried on phones.
@@ -59,7 +73,7 @@ signed with a throwaway key, so it does not install over 0.6.0: back up
 in the app, uninstall, install, restore. The frame-rate check runs on an
 emulator in CI; how scrolling feels is for a real phone to say.
 
-## 0.6.0 — Home screen widget (Android)
+### 0.6.0 — Home screen widget (Android)
 
 - **Widget: Streak and Quick add.** One home screen widget with your
   streak on one side and a button for each kind of log on the other. A
@@ -85,7 +99,7 @@ emulator in CI; how scrolling feels is for a real phone to say.
 - No new permission, no network. The snapshot stays on the phone, outside
   backups and cloud backup.
 
-## 0.5.0 — Streaks
+### 0.5.0 — Streaks
 
 - **Streaks**: the number of days in a row you logged something, of any
   type. A day runs from midnight to midnight, in the time zone the log
@@ -116,7 +130,7 @@ emulator in CI; how scrolling feels is for a real phone to say.
 - **Home** header: the weekday shrinks to fit beside the chip instead of
   overflowing at large text sizes.
 
-## 0.4.4 — Fixes, a filter and no automatic backup
+### 0.4.4 — Fixes, a filter and no automatic backup
 
 - **Library filter**: each card in the Library has a filter button. The
   popup chooses when (all time, today, last 7 or 30 days, this year),
@@ -145,7 +159,7 @@ emulator in CI; how scrolling feels is for a real phone to say.
   a one-time release key (`tool/make_release_key.sh`); the first release
   signed with it still needs one uninstall.
 
-## 0.4.3 — Place maps and new players
+### 0.4.3 — Place maps and new players
 
 - **Video player**, redesigned like the audio player: the picture with mute
   and fullscreen on it, a strip of frames to scrub along (a preview of the
@@ -172,7 +186,7 @@ emulator in CI; how scrolling feels is for a real phone to say.
   has city outlines, main highways, rivers and state lines but no streets,
   so City (about 60 km across) is as close as it goes.
 
-## 0.4.1 — Fixes
+### 0.4.1 — Fixes
 
 - **Photo and video**: Save shows progress on photos too, and a screen
   you leave while saving no longer tries to close itself afterwards.
@@ -181,7 +195,7 @@ emulator in CI; how scrolling feels is for a real phone to say.
   Play, and Play starts it again from the beginning.
 - The launcher icon is Moment's logo (checked at every Android density).
 
-## 0.4.0 — Calendar, Search and Settings
+### 0.4.0 — Calendar, Search and Settings
 
 Every screen in the mockups now exists, in light and dark.
 
@@ -218,7 +232,7 @@ is set up (planned for 1.0.0), so it does not install over 0.3.0: back up
 in the app, uninstall, install this one, then restore. Nothing in this
 release has been tried on a physical phone by its author.
 
-## 0.3.0 — Video and Location
+### 0.3.0 — Video and Location
 
 The last two log types: all six can now be created, viewed, edited,
 deleted, restored, exported and backed up.
@@ -251,7 +265,7 @@ Known limits: the new screens are simpler than the mockups (the system
 camera rather than a custom viewfinder, no month headings in the video
 grid); visual polish is Phase 5.
 
-## 0.2.0 — Photo, Audio and Backup
+### 0.2.0 — Photo, Audio and Backup
 
 Two more log types, and a way to take the whole library with you.
 
@@ -272,7 +286,7 @@ Two more log types, and a way to take the whole library with you.
   log removes its files once it leaves Trash.
 - Still no internet permission in the release build, enforced by CI.
 
-## 0.1.0 — Foundation, Text and Emoji
+### 0.1.0 — Foundation, Text and Emoji
 
 The first release: a completely local, encrypted life journal for two of
 the six log types.
