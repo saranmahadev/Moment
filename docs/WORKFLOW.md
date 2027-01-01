@@ -75,9 +75,9 @@ An update also needs a higher build number than the installed app: the number af
 
 The app's About screen and the store listing link to `https://moment.saranmahadev.in/privacy.html`, so the address has to work before a release. Once, in this order:
 
-1. In your Firebase project, Hosting, add a site named `moment-saranmahadev`. If the name is taken, pick another and put it in `firebase.json`.
+1. In the Firebase project `stride-11129`, Hosting, add a site named `moment-saranmahadev`. If the name is taken, pick another and put it in `firebase.json`.
 2. On that site, add the custom domain `moment.saranmahadev.in` and create the DNS records Firebase shows.
-3. In this repository's Settings, Secrets and variables, Actions: add the variable `FIREBASE_PROJECT_ID` and the secret `FIREBASE_SERVICE_ACCOUNT` (a service account JSON key with the Firebase Hosting Admin role).
+3. In this repository's Settings, Secrets and variables, Actions: add the secret `FIREBASE_SERVICE_ACCOUNT` (a JSON key of `github-deployer@stride-11129.iam.gserviceaccount.com`).
 4. Merge to `main`. The **Site** workflow deploys on every change to `site/`.
 
 ## Never in git
