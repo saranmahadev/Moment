@@ -1,6 +1,12 @@
 # Store listing
 
-Text for an app store (Google Play, F-Droid) when Moment is published to one. 1.0 is released on GitHub only; this is ready for whichever comes next. Screenshots are in `screenshots/` (made by `test/gate/previews_test.dart`, phone size, light and dark).
+Text for an app store (Google Play, F-Droid) when Moment is published to one. 1.0 is released on GitHub only; this is ready for whichever comes next. 
+
+| File | What it is |
+|---|---|
+| `feature-graphic.png` | 1024 x 500, made by `node design/store/render.cjs` |
+| `icon-512.png` | 512 x 512, made by the same script |
+| `screenshots/` | 1080 x 1920, made by `MOMENT_PREVIEW_STORE=1 flutter test --run-skipped --tags preview test/gate/previews_test.dart` |
 
 ## Name
 
@@ -35,7 +41,7 @@ Private by how it is built:
 
 Also: light and dark themes, Reduce Transparency, an evening reminder that never quotes your journal, export to Markdown and JSON, and Trash that keeps deleted logs for 30 days.
 
-Moment is free and open source (GPL-3.0).
+Moment is free and open source (MIT).
 
 ## Category and rating
 
@@ -44,7 +50,7 @@ Moment is free and open source (GPL-3.0).
 
 ## Privacy policy
 
-https://saranmahadev.github.io/Moment/privacy.html (site/privacy.html)
+https://moment.saranmahadev.in/privacy.html (site/privacy.html)
 
 ## Google Play Data safety (if published there)
 
@@ -63,3 +69,16 @@ https://saranmahadev.github.io/Moment/privacy.html (site/privacy.html)
 | Biometric, fingerprint | The app lock |
 | Record audio | Audio logs |
 | Network state, wake lock | Added by the share sheet and video player plugins |
+
+## Other Play Console declarations
+
+| Form | Answer |
+|---|---|
+| Ads | No ads |
+| App access | All of the app works without an account or special access |
+| Health apps | No health features |
+| Financial features | None |
+| Target audience | 13 and over (the app is not made for children) |
+| Government, news | No |
+
+These are drafts for the owner to check before sending.

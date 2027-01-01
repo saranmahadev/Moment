@@ -1,0 +1,30 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Moment feature graphic</title>
+<!-- 1024 x 500, drawn by render.cjs. The app's tokens, typefaces and screens. -->
+<style>
+  @font-face { font-family: Newsreader; font-weight: 500; src: url(../../site/fonts/newsreader-500.woff2); }
+  @font-face { font-family: Inter; font-weight: 500; src: url(../../site/fonts/inter-500.woff2); }
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1024px; height: 500px; overflow: hidden; position: relative; background: #edf0f7; color: #1b1f2a; }
+  .orb { position: absolute; border-radius: 50%; }
+  .a { width: 620px; height: 620px; left: -200px; top: -300px; background: radial-gradient(closest-side, #a9b4fb, #a9b4fb99 55%, #a9b4fb00); }
+  .b { width: 700px; height: 700px; right: -170px; top: -120px; background: radial-gradient(closest-side, #ffb9a6, #ffb9a699 55%, #ffb9a600); }
+  .c { width: 560px; height: 560px; left: 190px; top: 220px; background: radial-gradient(closest-side, #96dfc8, #96dfc899 55%, #96dfc800); }
+  .copy { position: absolute; left: 72px; top: 0; height: 500px; width: 480px; display: flex; flex-direction: column; justify-content: center; }
+  .copy img { width: 84px; height: 84px; border-radius: 20px; box-shadow: 0 10px 26px #28326433; }
+  h1 { font: 500 62px/1.02 Newsreader, Georgia, serif; letter-spacing: -.02em; margin: 24px 0 14px; }
+  p { font: 500 21px/1.4 Inter, sans-serif; color: #3a4152; }
+  .phone { position: absolute; width: 268px; border-radius: 34px; border: 7px solid #1b1f2a; overflow: hidden; background: #1b1f2a; box-shadow: 0 26px 60px #28326455; }
+  .phone img { display: block; width: 100%; border-radius: 27px; }
+  .front { left: 588px; top: 58px; }
+  .back { left: 800px; top: 118px; }
+</style>
+<div class="orb a"></div><div class="orb b"></div><div class="orb c"></div>
+<div class="copy">
+  <img src="../logo/mark-square.svg" alt="">
+  <h1>A private journal of your days.</h1>
+  <p>Encrypted on your phone.<br>No account, no cloud.</p>
+</div>
+<div class="phone back"><img src="../../docs/store/screenshots/08_home_dark.png" alt=""></div>
+<div class="phone front"><img src="../../docs/store/screenshots/01_home_light.png" alt=""></div>

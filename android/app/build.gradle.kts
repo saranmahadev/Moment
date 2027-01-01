@@ -4,9 +4,17 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The release key, for APKs and the Play bundle alike. The Release workflow
+// unpacks it from the repository secrets and points MOMENT_KEYSTORE_PATH at
+// it; the passwords come in the same way. Without it, release builds are
+// signed with the debug key (see docs/WORKFLOW.md, "Signing").
+val releaseKeystore: String? = System.getenv("MOMENT_KEYSTORE_PATH")?.takeIf { it.isNotBlank() }
+
 android {
+    // The Kotlin package stays app.moment.moment; only the app ID changed.
     namespace = "app.moment.moment"
-    compileSdk = flutter.compileSdkVersion
+    // Google Play requires Android 16 (API 36) for new apps and updates.
+    compileSdk = maxOf(flutter.compileSdkVersion, 36)
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -17,12 +25,13 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "app.moment.moment"
+        // The permanent Google Play ID, on the owner's own domain. Play never
+        // lets it change after the first upload.
+        applicationId = "in.saranmahadev.moment"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = maxOf(flutter.targetSdkVersion, 36)
         // Uses the version code from pubspec.yaml. When using split APKs, 1000 * ABI_VERSION
         // is added automatically by Flutter. (https://developer.android.com/studio/build/configure-apk-splits#configure-APK-versions)
         // You can force using the value of versionCode by specifying the `-P force-version-code-ignoring-abi=true`
@@ -31,11 +40,26 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (releaseKeystore != null) {
+            create("release") {
+                storeFile = file(releaseKeystore)
+                storePassword = System.getenv("ANDROID_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("ANDROID_KEY_PASSWORD")
+                    ?.takeIf { it.isNotBlank() }
+                    ?: System.getenv("ANDROID_KEYSTORE_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (releaseKeystore != null) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

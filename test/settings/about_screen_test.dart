@@ -1,9 +1,13 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:moment/app/app_info.dart';
 import 'package:moment/design/round_glass_button.dart';
 import 'package:moment/design/theme.dart';
 import 'package:moment/settings/about_screen.dart';
+import 'package:moment/settings/privacy_policy.dart';
 
 void main() {
   Future<void> pump(WidgetTester tester, {VoidCallback? onBack}) async {
@@ -81,7 +85,7 @@ void main() {
   ) async {
     await pump(tester);
     await tester.scrollUntilVisible(find.text('Open-source licences'), 200);
-    expect(find.textContaining('GPL-3.0'), findsWidgets);
+    expect(find.textContaining('MIT'), findsWidgets);
     expect(
       find.textContaining('github.com/saranmahadev/Moment'),
       findsOneWidget,
@@ -92,5 +96,54 @@ void main() {
     await tester.tap(find.text('Open-source licences'));
     await tester.pumpAndSettle();
     expect(find.byType(LicensePage), findsOneWidget);
+  });
+
+  group('the privacy policy', () {
+    const channel = MethodChannel('app.moment/links');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    tearDown(() => messenger.setMockMethodCallHandler(channel, null));
+
+    Future<void> tapPolicy(WidgetTester tester) async {
+      await pump(tester);
+      await tester.scrollUntilVisible(find.text('Privacy policy'), 200);
+      await tester.ensureVisible(find.text('Privacy policy'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Privacy policy'));
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets('opens in the browser', (tester) async {
+      final calls = <String>[];
+      messenger.setMockMethodCallHandler(channel, (call) async {
+        calls.add(call.method);
+        return true;
+      });
+      await tapPolicy(tester);
+
+      expect(calls, ['openPrivacyPolicy']);
+      expect(find.textContaining(privacyPolicyAddress), findsNothing);
+    });
+
+    testWidgets('says where it is when nothing can open it', (tester) async {
+      messenger.setMockMethodCallHandler(channel, (_) async => false);
+      await tapPolicy(tester);
+
+      expect(find.text('Read it at $privacyPolicyAddress'), findsOneWidget);
+    });
+
+    test('is the same address on Android, on the site and in the listing', () {
+      for (final path in [
+        'android/app/src/main/kotlin/app/moment/moment/MainActivity.kt',
+        'site/privacy.html',
+        'docs/store/listing.md',
+      ]) {
+        expect(
+          File(path).readAsStringSync(),
+          contains('https://$privacyPolicyAddress'),
+          reason: path,
+        );
+      }
+    });
   });
 }

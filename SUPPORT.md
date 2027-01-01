@@ -6,7 +6,7 @@ Moment is made by volunteers in their own time. Here is where to go.
 |---|---|
 | Install Moment, or move to a new version | [README → Install](README.md#install) |
 | Know what changed in a version | [CHANGELOG.md](CHANGELOG.md) |
-| Know what Moment does with your data | [The privacy policy](https://saranmahadev.github.io/Moment/privacy.html), and About in the app |
+| Know what Moment does with your data | [The privacy policy](https://moment.saranmahadev.in/privacy.html), and About in the app |
 | Report something that does not work | [Open a bug report](https://github.com/saranmahadev/Moment/issues/new?template=bug_report.yml) |
 | Suggest an idea | [Open a feature request](https://github.com/saranmahadev/Moment/issues/new?template=feature_request.yml) |
 | Report a security or privacy problem | Privately, as [SECURITY.md](SECURITY.md) says. Not in a public issue. |

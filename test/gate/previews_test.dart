@@ -15,11 +15,17 @@ import '../support/screen_cases.dart';
 /// app's typefaces and, where the machine has one, an emoji font. These
 /// are for a person to look at when approving a design; nothing is
 /// compared, so the test is skipped unless asked for (see dart_test.yaml).
+///
+/// With MOMENT_PREVIEW_STORE set they are 1080 x 1920 instead, the size
+/// Google Play asks of store screenshots.
 void main() {
   const emojiFont = '/usr/share/fonts/truetype/noto/NotoColorEmoji.ttf';
   final out = Directory(
     Platform.environment['MOMENT_PREVIEW_DIR'] ?? 'build/previews',
   );
+  final store = Platform.environment.containsKey('MOMENT_PREVIEW_STORE');
+  final size = store ? const Size(405, 720) : const Size(390, 844);
+  final scale = store ? 1080 / 405 : 2.0;
   var hasEmoji = false;
 
   setUpAll(() async {
@@ -48,6 +54,7 @@ void main() {
               screen,
               brightness: brightness,
               reduceTransparency: solid,
+              size: size,
               fontFamilyFallback: hasEmoji ? const ['Preview Emoji'] : null,
             );
 
@@ -55,7 +62,7 @@ void main() {
               find.byKey(screenBoundaryKey),
             );
             await tester.runAsync(() async {
-              final image = await boundary.toImage(pixelRatio: 2);
+              final image = await boundary.toImage(pixelRatio: scale);
               final bytes = await image.toByteData(
                 format: ui.ImageByteFormat.png,
               );
